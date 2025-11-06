@@ -1,0 +1,20 @@
+package org.example.service;
+
+import org.example.dto.EquipamentoContagemFalhasDTO;
+import org.example.dto.FalhaDetalhadaDTO;
+import org.example.model.Equipamento;
+import org.example.dto.RelatorioParadaDTO;
+
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+public interface RelatorioService {
+
+    List<RelatorioParadaDTO> gerarRelatorioTempoParada() throws SQLException;
+    List<Equipamento> buscarEquipamentosSemFalhasPorPeriodo(LocalDate dataInicio, LocalDate datafim) throws SQLException;
+    Optional<FalhaDetalhadaDTO> buscarDetalhesCompletosFalha(Long falhaId) throws SQLException;
+    List<EquipamentoContagemFalhasDTO> gerarRelatorioManutencaoPreventiva(int contagemMinimaFalhas) throws SQLException;
+
+}
